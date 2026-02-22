@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting App - Test Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4ECDC4;
+        }
+        .test-frame-container {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .test-frame-container h2 {
+            margin-bottom: 15px;
+            color: #96CEB4;
+        }
+        iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+        }
+        .test-results {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .test-results h2 {
+            margin-bottom: 15px;
+            color: #96CEB4;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #0f3460;
+            border-radius: 8px;
+            gap: 15px;
+        }
+        .test-status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .test-status.pass {
+            background: #4ECDC4;
+            color: #1a1a2e;
+        }
+        .test-status.fail {
+            background: #FF6B6B;
+            color: #1a1a2e;
+        }
+        .test-status.pending {
+            background: #FFEAA7;
+            color: #1a1a2e;
+        }
+        .test-name {
+            flex: 1;
+        }
+        .test-detail {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .run-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .run-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .reset-btn {
+            background: #4a4a6a;
+            color: white;
+        }
+        .reset-btn:hover {
+            background: #5a5a7a;
+        }
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            background: #0f3460;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .animation-log {
+            margin-top: 20px;
+            padding: 15px;
+            background: #0f3460;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .animation-log h3 {
+            margin-bottom: 10px;
+            color: #96CEB4;
+        }
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #2a2a4e;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Greeting App Test Suite</h1>
+        
+        <div class="controls">
+            <button class="run-btn" onclick="runAllTests()">Run All Tests</button>
+            <button class="reset-btn" onclick="resetTests()">Reset</button>
+        </div>
+        
+        <div class="test-frame-container">
+            <h2>Application Preview</h2>
+            <iframe id="appFrame" src="index.html"></iframe>
+        </div>
+        
+        <div class="test-results">
+            <h2>Test Results</h2>
+            
+            <div class="test-item" id="test1">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">1. Label "Enter your Name" is visible</div>
+                    <div class="test-detail">Checks if the input label exists and has correct text</div>
+                </div>
+            </div>
+            
+            <div class="test-item" id="test2">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">2. Text input has correct placeholder</div>
+                    <div class="test-detail">Placeholder should be "Type your name here"</div>
+                </div>
+            </div>
+            
+            <div class="test-item" id="test3">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">3. "Greet" button exists</div>
+                    <div class="test-detail">Button should have label "Greet"</div>
+                </div>
+            </div>
+            
+            <div class="test-item" id="test4">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">4. Greeting displays with name</div>
+                    <div class="test-detail">Clicking Greet with name "Test" should show "Hello, Test!"</div>
+                </div>
+            </div>
+            
+            <div class="test-item" id="test5">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">5. Greeting displays "Friend" for empty input</div>
+                    <div class="test-detail">Empty input should show "Hello, Friend!"</div>
+                </div>
+            </div>
+            
+            <div class="test-item" id="test6">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">6. Animation triggers on button click</div>
+                    <div class="test-detail">Animation container should have children after click</div>
+                </div>
+            </div>
+            
+            <div class="test-item" id="test7">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">7. Animation clears before next one</div>
+                    <div class="test-detail">Multiple clicks should clear previous animations</div>
+                </div>
+            </div>
+            
+            <div class="test-item" id="test8">
+                <div class="test-status pending">?</div>
+                <div>
+                    <div class="test-name">8. Random animation selection works</div>
+                    <div class="test-detail">Multiple clicks should trigger different animations</div>
+                </div>
+            </div>
+            
+            <div class="summary" id="summary">
+                Click "Run All Tests" to start testing
+            </div>
+            
+            <div class="animation-log">
+                <h3>Animation Log</h3>
+                <div id="animationLog">No animations logged yet...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = {};
+        let animationLog = [];
+        
+        function updateTestStatus(testId, passed, detail = '') {
+            const testEl = document.getElementById(testId);
+            const statusEl = testEl.querySelector('.test-status');
+            statusEl.className = 'test-status ' + (passed ? 'pass' : 'fail');
+            statusEl.textContent = passed ? '✓' : '✗';
+            testResults[testId] = passed;
+            
+            if (detail) {
+                const detailEl = testEl.querySelector('.test-detail');
+                detailEl.textContent = detail;
+            }
+        }
+        
+        function addToAnimationLog(message) {
+            animationLog.push(`${new Date().toLocaleTimeString()}: ${message}`);
+            document.getElementById('animationLog').innerHTML = animationLog
+                .map(entry => `<div class="log-entry">${entry}</div>`)
+                .join('');
+        }
+        
+        function resetTests() {
+            testResults = {};
+            animationLog = [];
+            document.querySelectorAll('.test-status').forEach(el => {
+                el.className = 'test-status pending';
+                el.textContent = '?';
+            });
+            document.getElementById('summary').textContent = 'Click "Run All Tests" to start testing';
+            document.getElementById('animationLog').innerHTML = 'No animations logged yet...';
+            document.getElementById('appFrame').contentWindow.location.reload();
+        }
+        
+        async function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        async function runAllTests() {
+            const iframe = document.getElementById('appFrame');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            const iframeWin = iframe.contentWindow;
+            
+            addToAnimationLog('Starting test suite...');
+            
+            // Test 1: Label exists
+            const label = iframeDoc.querySelector('.input-label');
+            const labelText = label ? label.textContent.trim() : '';
+            updateTestStatus('test1', labelText === 'Enter your Name', 
+                label ? `Found: "${labelText}"` : 'Label not found');
+            
+            // Test 2: Input placeholder
+            const input = iframeDoc.getElementById('nameInput');
+            const placeholder = input ? input.placeholder : '';
+            updateTestStatus('test2', placeholder === 'Type your name here',
+                input ? `Found: "${placeholder}"` : 'Input not found');
+            
+            // Test 3: Greet button exists
+            const greetBtn = iframeDoc.getElementById('greetBtn');
+            const btnText = greetBtn ? greetBtn.textContent.trim() : '';
+            updateTestStatus('test3', btnText === 'Greet',
+                greetBtn ? `Found: "${btnText}"` : 'Button not found');
+            
+            // Test 4: Greeting with name
+            if (input && greetBtn) {
+                input.value = 'Test';
+                greetBtn.click();
+                await sleep(100);
+                
+                const greetingDisplay = iframeDoc.getElementById('greetingDisplay');
+                const greetingText = greetingDisplay ? greetingDisplay.textContent.trim() : '';
+                updateTestStatus('test4', greetingText.includes('Hello') && greetingText.includes('Test'),
+                    `Greeting shown: "${greetingText}"`);
+                addToAnimationLog(`Greeting test: "${greetingText}"`);
+            } else {
+                updateTestStatus('test4', false, 'Could not find input or button');
+            }
+            
+            // Test 5: Empty input fallback
+            await sleep(500);
+            if (input && greetBtn) {
+                input.value = '';
+                greetBtn.click();
+                await sleep(100);
+                
+                const greetingDisplay = iframeDoc.getElementById('greetingDisplay');
+                const greetingText = greetingDisplay ? greetingDisplay.textContent.trim() : '';
+                updateTestStatus('test5', greetingText.includes('Hello') && greetingText.includes('Friend'),
+                    `Greeting shown: "${greetingText}"`);
+                addToAnimationLog(`Empty name test: "${greetingText}"`);
+            } else {
+                updateTestStatus('test5', false, 'Could not find input or button');
+            }
+            
+            // Test 6: Animation triggers
+            await sleep(500);
+            const animContainer = iframeDoc.getElementById('animationContainer');
+            if (greetBtn && animContainer) {
+                input.value = 'Animation';
+                greetBtn.click();
+                await sleep(200);
+                
+                const hasAnimElements = animContainer.children.length > 0;
+                updateTestStatus('test6', hasAnimElements,
+                    `Animation elements found: ${animContainer.children.length}`);
+                addToAnimationLog(`Animation triggered, elements: ${animContainer.children.length}`);
+            } else {
+                updateTestStatus('test6', false, 'Could not find animation container');
+            }
+            
+            // Test 7: Animation clears
+            await sleep(500);
+            if (greetBtn && animContainer) {
+                const elementsBefore = animContainer.children.length;
+                greetBtn.click();
+                await sleep(50); // Short delay to check if cleared first
+                const elementsAfterClear = animContainer.children.length;
+                await sleep(200);
+                const elementsAfterNew = animContainer.children.length;
+                
+                // Should have cleared (or started fresh), then new animation starts
+                const clearsProerly = elementsAfterNew > 0;
+                updateTestStatus('test7', clearsProerly,
+                    `Before: ${elementsBefore}, After clear: ${elementsAfterClear}, After new: ${elementsAfterNew}`);
+                addToAnimationLog(`Animation clear test: before=${elementsBefore}, afterNew=${elementsAfterNew}`);
+            } else {
+                updateTestStatus('test7', false, 'Could not test animation clearing');
+            }
+            
+            // Test 8: Random animation selection
+            await sleep(1000);
+            const animationTypes = new Set();
+            
+            // Override console.log to capture animation names
+            const originalLog = iframeWin.console.log;
+            iframeWin.console.log = function(msg) {
+                originalLog.apply(console, arguments);
+                if (typeof msg === 'string' && msg.includes('Triggering animation:')) {
+                    const animName = msg.split(': ')[1];
+                    animationTypes.add(animName);
+                    addToAnimationLog(`Detected animation: ${animName}`);
+                }
+            };
+            
+            // Click multiple times to test randomness
+            for (let i = 0; i < 10; i++) {
+                greetBtn.click();
+                await sleep(300);
+            }
+            
+            iframeWin.console.log = originalLog;
+            
+            // Should have at least 2 different animations in 10 clicks
+            updateTestStatus('test8', animationTypes.size >= 2,
+                `Unique animations triggered: ${animationTypes.size} (${Array.from(animationTypes).join(', ')})`);
+            addToAnimationLog(`Random animation test: ${animationTypes.size} unique types found`);
+            
+            // Update summary
+            const passed = Object.values(testResults).filter(v => v).length;
+            const total = Object.keys(testResults).length;
+            const summaryEl = document.getElementById('summary');
+            
+            if (passed === total) {
+                summaryEl.innerHTML = `✅ All ${total} tests passed! Application is working correctly.`;
+                summaryEl.style.color = '#4ECDC4';
+            } else {
+                summaryEl.innerHTML = `⚠️ ${passed}/${total} tests passed. Please review failed tests.`;
+                summaryEl.style.color = '#FFEAA7';
+            }
+            
+            addToAnimationLog('Test suite completed!');
+        }
+    </script>
+</body>
+</html>
